@@ -7,10 +7,10 @@
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
+    <!-- FontAwesome 6 Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Orbitron + Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
@@ -28,7 +28,7 @@
                         }
                     },
                     fontFamily: {
-                        sans: ['Montserrat', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
                         tech: ['Orbitron', 'sans-serif']
                     }
                 }
@@ -40,7 +40,7 @@
         body {
             background-color: #0A0A0B;
             color: #F3F4F6;
-            font-family: 'Montserrat', sans-serif;
+            font-family: 'Inter', sans-serif;
         }
         .mamba-red-gradient {
             background: linear-gradient(135deg, #E60012 0%, #99000C 100%);
@@ -52,6 +52,7 @@
         .main-nav-btn.active {
             background-color: #E60012;
             color: #ffffff;
+            border-color: #E60012;
         }
         .sub-tab-btn.active {
             border-bottom: 3px solid #E60012;
@@ -66,7 +67,8 @@
             overflow: hidden;
             transition: border-color 0.3s ease;
         }
-        .category-accordion:hover {
+        .category-accordion:hover,
+        .category-accordion.active {
             border-color: #E60012;
         }
         .category-header {
@@ -81,11 +83,11 @@
         .category-title {
             color: #ffffff;
             font-family: 'Orbitron', sans-serif;
-            font-size: 1rem;
-            font-weight: bold;
+            font-size: 0.95rem;
+            font-weight: 700;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             margin: 0;
         }
         .category-arrow {
@@ -104,14 +106,8 @@
             padding: 0 20px;
         }
         .category-accordion.active .category-content {
-            max-height: 3500px;
+            max-height: 4000px;
             padding: 20px;
-        }
-        .service-subtext {
-            font-size: 0.8rem;
-            color: #9CA3AF;
-            margin-bottom: 15px;
-            line-height: 1.4;
         }
         .launch-badge {
             background: #E60012;
@@ -119,7 +115,7 @@
             font-size: 0.65rem;
             padding: 2px 8px;
             border-radius: 4px;
-            font-weight: bold;
+            font-weight: 700;
             display: inline-block;
             margin-bottom: 8px;
             text-transform: uppercase;
@@ -131,7 +127,7 @@
             gap: 15px;
         }
 
-        /* Contenedor de animación por categoría */
+        /* Escenario de animación SVG */
         .cat-anim-box {
             background: linear-gradient(135deg, #111114 0%, #17171c 100%);
             border: 1px solid #282830;
@@ -205,14 +201,8 @@
         @keyframes motoArrive {
             0% { transform: translateX(-95px); opacity: 0.4; }
             65% { transform: translateX(0px); opacity: 1; }
-            85% { transform: translateX(0px); opacity: 1; }
             100% { transform: translateX(0px); opacity: 1; }
         }
-        @keyframes wheelSpin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
         .anim-sponge { animation: spongeMove 2.6s ease-in-out infinite; }
         .anim-bubble-1 { animation: bubbleFloat 1.8s ease-out infinite; }
         .anim-bubble-2 { animation: bubbleFloat 2.1s ease-out 0.5s infinite; }
@@ -229,6 +219,8 @@
         .category-accordion.active .anim-moto-arrive {
             animation: motoArrive 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
+
+        /* Siluetas de vehículos */
         .veh-illus-wrap {
             background: #0b0b0e;
             border: 1px solid #222229;
@@ -241,10 +233,34 @@
             height: 58px;
             display: block;
         }
+
+        /* Selector visual en Cotizador y Citas */
+        .picker-pill {
+            background: #0e0e11;
+            border: 1px solid #282830;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+        .picker-pill:hover {
+            border-color: #52525b;
+        }
+        .picker-pill.active {
+            border-color: #E60012;
+            background: rgba(230, 0, 18, 0.12);
+            color: #ffffff;
+        }
+        .fade-in-panel {
+            animation: fadeInPanel 0.25s ease-out;
+        }
+        @keyframes fadeInPanel {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between">
 
+    <!-- HEADER -->
     <header class="bg-black/90 border-b border-mamba-border sticky top-0 z-50 backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
             <div class="flex items-center gap-3">
@@ -253,7 +269,7 @@
                 </div>
                 <div>
                     <h1 class="font-tech text-xl sm:text-2xl font-black tracking-wider text-white">LAS MAMBAS</h1>
-                    <p class="text-xs text-gray-400 tracking-widest uppercase">Auto Lavado • Detailing • Mensajería</p>
+                    <p class="text-[11px] text-gray-400 tracking-widest uppercase">Auto Lavado • Detailing • Mensajería</p>
                 </div>
             </div>
             
@@ -274,12 +290,13 @@
         </div>
     </header>
 
+    <!-- NAVEGACIÓN PRINCIPAL -->
     <div class="bg-black border-b border-mamba-border py-3">
-        <div class="max-w-7xl mx-auto px-4 flex justify-center gap-4">
-            <button id="btn-modulo-lavado" class="main-nav-btn active px-6 py-2.5 rounded-xl font-tech text-xs sm:text-sm font-bold tracking-wider transition border border-mamba-border flex items-center gap-2">
+        <div class="max-w-7xl mx-auto px-4 flex justify-center gap-3 sm:gap-4">
+            <button id="btn-modulo-lavado" class="main-nav-btn active px-4 sm:px-6 py-2.5 rounded-xl font-tech text-[11px] sm:text-sm font-bold tracking-wider transition border border-mamba-border flex items-center gap-2">
                 <i class="fas fa-car"></i> AUTO LAVADO & DETAILING
             </button>
-            <button id="btn-modulo-mensajeria" class="main-nav-btn px-6 py-2.5 rounded-xl font-tech text-xs sm:text-sm font-bold tracking-wider transition border border-mamba-border flex items-center gap-2 bg-gray-900 text-gray-400 hover:text-white">
+            <button id="btn-modulo-mensajeria" class="main-nav-btn px-4 sm:px-6 py-2.5 rounded-xl font-tech text-[11px] sm:text-sm font-bold tracking-wider transition border border-mamba-border flex items-center gap-2 bg-gray-900 text-gray-400 hover:text-white">
                 <i class="fas fa-motorcycle"></i> MENSAJERÍA EXPRESS
             </button>
         </div>
@@ -287,12 +304,13 @@
 
     <!-- BANNER OFICIAL MEGUIAR'S -->
     <div class="bg-gradient-to-r from-black via-zinc-900 to-black border-b border-mamba-border py-2.5 px-4 text-center">
-        <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 text-xs sm:text-sm font-tech text-gray-300">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-tech text-gray-300">
             <span class="text-yellow-500 font-bold tracking-wider uppercase"><i class="fas fa-shield-alt text-mamba-red mr-1"></i> Productos Oficiales & Cuidado Profesional</span>
             <span class="bg-yellow-500/10 text-yellow-400 border border-yellow-500/30 px-2.5 py-0.5 rounded-full font-bold text-[11px]">100% Meguiar's</span>
         </div>
     </div>
 
+    <!-- SUB-TABS LAVADO -->
     <div id="subnav-lavado" class="border-b border-mamba-border bg-black/40">
         <div class="max-w-7xl mx-auto px-4 flex flex-wrap justify-center sm:justify-start gap-4 sm:gap-8 text-xs sm:text-sm font-semibold text-gray-400">
             <button id="subtab-lav-servicios" class="sub-tab-btn active py-3 px-2 transition">
@@ -310,6 +328,7 @@
         </div>
     </div>
 
+    <!-- SUB-TABS MENSAJERÍA -->
     <div id="subnav-mensajeria" class="border-b border-mamba-border bg-black/40 hidden">
         <div class="max-w-7xl mx-auto px-4 flex flex-wrap justify-center sm:justify-start gap-4 sm:gap-8 text-xs sm:text-sm font-semibold text-gray-400">
             <button id="subtab-msg-calculadora" class="sub-tab-btn active py-3 px-2 transition">
@@ -322,7 +341,9 @@
     </div>
 
     <main class="max-w-7xl mx-auto px-4 py-8 flex-grow w-full">
+        <!-- MÓDULO LAVADO -->
         <div id="seccion-modulo-lavado" class="space-y-6">
+            <!-- SERVICIOS -->
             <div id="sec-lav-servicios" class="block space-y-6">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-mamba-border pb-4">
                     <div>
@@ -341,90 +362,100 @@
                 <div id="contenedor-categorias" class="space-y-4"></div>
             </div>
 
+            <!-- COTIZADOR Y PEDIDOS (con nuevo selector visual) -->
             <div id="sec-lav-cotizacion" class="hidden space-y-6">
                 <div class="text-center max-w-xl mx-auto">
                     <h2 class="text-2xl font-tech font-bold text-white mb-1">Cotizador y Pedido Express</h2>
-                    <p class="text-xs text-gray-400">Arma tu paquete de servicios, añade tus vehículos y envíalo directo a nuestro WhatsApp.</p>
+                    <p class="text-xs text-gray-400">Elige tu vehículo, agrega tus servicios visualmente y envíalo directo a WhatsApp.</p>
                 </div>
-                <div class="max-w-2xl mx-auto mamba-card rounded-2xl p-6 space-y-5">
+                <div class="max-w-3xl mx-auto mamba-card rounded-2xl p-5 sm:p-6 space-y-5">
                     <div>
                         <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Tu Nombre</label>
-                        <input type="text" id="cot-lav-cliente" placeholder="Ej: Carlos Gómez" class="w-full bg-black/60 border border-mamba-border rounded-lg p-2.5 text-xs text-white">
+                        <input type="text" id="cot-lav-cliente" placeholder="Ej: Carlos Gómez" class="w-full bg-black/60 border border-mamba-border rounded-lg p-2.5 text-xs text-white focus:border-mamba-red outline-none">
                     </div>
-                    <div class="border-t border-mamba-border pt-3">
+
+                    <div class="border-t border-mamba-border pt-4">
                         <div class="flex justify-between items-center mb-2">
-                            <label class="text-xs font-bold text-gray-300 uppercase">Vehículos y Placas</label>
+                            <label class="text-xs font-bold text-gray-300 uppercase"><i class="fas fa-car text-mamba-red mr-1"></i> Vehículos y Placas</label>
                             <button type="button" id="btn-add-vehiculo-cot" class="text-xs text-mamba-red font-bold hover:underline">
                                 <i class="fas fa-plus mr-1"></i> Añadir otro vehículo
                             </button>
                         </div>
                         <div id="cot-vehiculos-container" class="space-y-2"></div>
                     </div>
-                    <div class="border-t border-mamba-border pt-3 space-y-3">
+
+                    <!-- SELECTOR VISUAL COTIZADOR -->
+                    <div class="border-t border-mamba-border pt-4 space-y-4" id="cot-picker-root"></div>
+
+                    <!-- SERVICIOS SELECCIONADOS COTIZADOR -->
+                    <div class="border-t border-mamba-border pt-4 space-y-2">
                         <div class="flex justify-between items-center">
-                            <label class="text-xs font-bold text-gray-300 uppercase">Servicios a Incluir</label>
-                            <button type="button" id="btn-add-fila-cot" class="text-xs text-mamba-red font-bold hover:underline">
-                                <i class="fas fa-plus mr-1"></i> Añadir servicio
-                            </button>
+                            <label class="text-xs font-bold text-gray-300 uppercase"><i class="fas fa-check-circle text-mamba-red mr-1"></i> Servicios Seleccionados</label>
+                            <span id="cot-selected-count" class="text-[11px] text-gray-400">0 agregados</span>
                         </div>
-                        <div id="cot-servicios-container" class="space-y-2"></div>
+                        <div id="cot-selected-list" class="space-y-2"></div>
                     </div>
+
                     <div>
                         <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Notas / Instrucciones especiales</label>
-                        <textarea id="cot-lav-notas" rows="2" placeholder="Ej: Necesito el servicio para hoy a las 2:00 PM..." class="w-full bg-black/60 border border-mamba-border rounded-lg p-2.5 text-xs text-white"></textarea>
+                        <textarea id="cot-lav-notas" rows="2" placeholder="Ej: Necesito el servicio para hoy a las 2:00 PM..." class="w-full bg-black/60 border border-mamba-border rounded-lg p-2.5 text-xs text-white focus:border-mamba-red outline-none"></textarea>
                     </div>
+
                     <div class="border-t border-mamba-border pt-4 flex flex-col sm:flex-row justify-between items-center gap-4">
                         <div>
                             <span class="text-xs text-gray-400 block uppercase">Total Estimado:</span>
                             <span id="cot-lav-total-visual" class="font-tech text-2xl font-black text-mamba-red">₡0</span>
                         </div>
-                        <button id="btn-enviar-cot-wa" class="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg">
+                        <button id="btn-enviar-cot-wa" class="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition">
                             <i class="fab fa-whatsapp text-base"></i> Enviar Cotización a Las Mambas
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- SECCIÓN DE CITAS CON MÚLTIPLES SERVICIOS -->
+            <!-- CITAS (con nuevo selector visual) -->
             <div id="sec-lav-citas" class="hidden space-y-6">
                 <div class="text-center max-w-xl mx-auto">
                     <h2 class="text-2xl font-tech font-bold text-white mb-1">Agendamiento de Citas</h2>
-                    <p class="text-xs text-gray-400">Reserva tu espacio para uno o varios servicios.</p>
+                    <p class="text-xs text-gray-400">Reserva tu espacio eligiendo fácilmente uno o varios servicios.</p>
                 </div>
-                <div class="max-w-xl mx-auto mamba-card rounded-2xl p-6 space-y-4">
-                    <form id="form-cita" class="space-y-4">
+                <div class="max-w-3xl mx-auto mamba-card rounded-2xl p-5 sm:p-6 space-y-5">
+                    <form id="form-cita" class="space-y-5">
                         <div>
                             <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Nombre Completo</label>
-                            <input type="text" id="cita-nombre" required class="w-full bg-black/60 border border-mamba-border rounded-lg p-2.5 text-xs text-white">
+                            <input type="text" id="cita-nombre" required placeholder="Ej: Ana Jiménez" class="w-full bg-black/60 border border-mamba-border rounded-lg p-2.5 text-xs text-white focus:border-mamba-red outline-none">
                         </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Fecha</label>
-                                <input type="date" id="cita-fecha" required class="w-full bg-black/60 border border-mamba-border rounded-lg p-2.5 text-xs text-white">
+                                <input type="date" id="cita-fecha" required class="w-full bg-black/60 border border-mamba-border rounded-lg p-2.5 text-xs text-white focus:border-mamba-red outline-none">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Hora</label>
-                                <input type="time" id="cita-hora" required class="w-full bg-black/60 border border-mamba-border rounded-lg p-2.5 text-xs text-white">
+                                <input type="time" id="cita-hora" required class="w-full bg-black/60 border border-mamba-border rounded-lg p-2.5 text-xs text-white focus:border-mamba-red outline-none">
                             </div>
-                        </div>
-                        
-                        <div class="border-t border-mamba-border pt-3 space-y-3">
-                            <div class="flex justify-between items-center">
-                                <label class="text-xs font-bold text-gray-300 uppercase">Servicios o Vehículos a Agendar</label>
-                                <button type="button" id="btn-add-fila-cita" class="text-xs text-mamba-red font-bold hover:underline">
-                                    <i class="fas fa-plus mr-1"></i> Añadir otro servicio
-                                </button>
-                            </div>
-                            <div id="cita-servicios-container" class="space-y-2"></div>
                         </div>
 
-                        <button type="submit" class="w-full mamba-red-gradient text-white font-bold py-3 rounded-lg text-xs flex items-center justify-center gap-2">
+                        <!-- SELECTOR VISUAL CITAS -->
+                        <div class="border-t border-mamba-border pt-4 space-y-4" id="cita-picker-root"></div>
+
+                        <!-- SERVICIOS SELECCIONADOS CITAS -->
+                        <div class="border-t border-mamba-border pt-4 space-y-2">
+                            <div class="flex justify-between items-center">
+                                <label class="text-xs font-bold text-gray-300 uppercase"><i class="fas fa-calendar-check text-mamba-red mr-1"></i> Servicios a Agendar</label>
+                                <span id="cita-selected-count" class="text-[11px] text-gray-400">0 agregados</span>
+                            </div>
+                            <div id="cita-selected-list" class="space-y-2"></div>
+                        </div>
+
+                        <button type="submit" class="w-full mamba-red-gradient hover:opacity-95 text-white font-bold py-3 rounded-lg text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition">
                             <i class="fab fa-whatsapp text-sm"></i> Agendar Cita por WhatsApp
                         </button>
                     </form>
                 </div>
             </div>
 
+            <!-- CLIENTES (ADMIN) -->
             <div id="sec-lav-clientes" class="hidden space-y-6">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-mamba-border pb-4">
                     <div>
@@ -451,6 +482,7 @@
             </div>
         </div>
 
+        <!-- MÓDULO MENSAJERÍA EXPRESS -->
         <div id="seccion-modulo-mensajeria" class="hidden space-y-6">
             <div id="sec-msg-calculadora" class="block space-y-6">
                 <div class="text-center max-w-xl mx-auto">
@@ -545,6 +577,7 @@
         </div>
     </main>
 
+    <!-- MODAL SERVICIO (ADMIN) -->
     <div id="modal-servicio" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="mamba-card w-full max-w-md rounded-2xl p-6 space-y-4">
             <h3 id="modal-servicio-titulo" class="text-lg font-tech font-bold text-white">Servicio de Lavado</h3>
@@ -560,7 +593,7 @@
                 </div>
                 <div>
                     <label class="block text-xs text-gray-400 mb-1">Descripción / Detalles</label>
-                    <textarea id="srv-desc" rows="2" required class="w-full bg-black/60 border border-mamba-border rounded-lg p-2.5 text-xs text-white"></textarea>
+                    <textarea id="srv-desc" rows="3" required class="w-full bg-black/60 border border-mamba-border rounded-lg p-2.5 text-xs text-white"></textarea>
                 </div>
                 <div>
                     <label class="block text-xs text-gray-400 mb-1">Precio (₡)</label>
@@ -578,6 +611,7 @@
         </div>
     </div>
 
+    <!-- MODAL CLIENTE (ADMIN) -->
     <div id="modal-cliente" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="mamba-card w-full max-w-md rounded-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto">
             <h3 id="modal-cliente-titulo" class="text-lg font-tech font-bold text-white">Registrar Cliente</h3>
@@ -612,7 +646,7 @@
         <p>&copy; 2026 Las Mambas Auto Lavado & Detailing. • Productos Oficiales Meguiar's</p>
     </footer>
 
-    <!-- LÓGICA DE LA APLICACIÓN Y CONEXIÓN CON FIREBASE -->
+    <!-- LÓGICA DE LA APLICACIÓN Y FIREBASE -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
         import { 
@@ -637,20 +671,28 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        // ============================================================
-        // CONFIGURACIÓN DE ANIMACIONES SVG POR CATEGORÍA
-        // ============================================================
+        // Íconos FontAwesome 6 modernos por categoría
+        function getCategoryFaIcon(catId) {
+            const map = {
+                'cat-1': 'fa-spray-can-sparkles',
+                'cat-2': 'fa-wind',
+                'cat-3': 'fa-fire-flame-curved',
+                'cat-5': 'fa-wand-magic-sparkles',
+                'cat-6': 'fa-motorcycle',
+                'cat-7': 'fa-house-chimney'
+            };
+            return map[catId] || 'fa-car';
+        }
+
+        // Animaciones SVG fluidas por categoría
         function getCategoryAnimationSVG(catId) {
-            // Lavado Exterior: auto + esponja + espuma + gotas
             if (catId === 'cat-1') {
                 return `
                 <svg viewBox="0 0 280 110" xmlns="http://www.w3.org/2000/svg">
                     <line x1="10" y1="88" x2="270" y2="88" stroke="#282830" stroke-width="2"/>
-                    <!-- Gotas de agua -->
                     <circle cx="80" cy="24" r="2.5" fill="#60A5FA" class="anim-drop-1"/>
                     <circle cx="145" cy="18" r="2.5" fill="#93C5FD" class="anim-drop-2"/>
                     <circle cx="195" cy="26" r="2.5" fill="#60A5FA" class="anim-drop-3"/>
-                    <!-- Auto -->
                     <g>
                         <path d="M55 76 L62 56 Q72 44 108 42 L162 42 Q188 44 202 58 L222 62 Q232 64 232 76 Z" fill="#1f2026" stroke="#D1D5DB" stroke-width="2"/>
                         <path d="M88 56 L108 46 L158 46 L182 56 Z" fill="#0d0d10" stroke="#9CA3AF" stroke-width="1.2"/>
@@ -660,11 +702,9 @@
                         <circle cx="196" cy="77" r="11" fill="#0d0d10" stroke="#D1D5DB" stroke-width="2.5"/>
                         <circle cx="196" cy="77" r="4" fill="#E60012"/>
                     </g>
-                    <!-- Burbujas de espuma -->
                     <circle cx="115" cy="40" r="4" fill="#FFFFFF" fill-opacity="0.7" class="anim-bubble-1"/>
                     <circle cx="140" cy="36" r="5" fill="#FFFFFF" fill-opacity="0.6" class="anim-bubble-2"/>
                     <circle cx="165" cy="42" r="3.5" fill="#FFFFFF" fill-opacity="0.8" class="anim-bubble-3"/>
-                    <!-- Esponja -->
                     <g class="anim-sponge">
                         <rect x="122" y="34" width="32" height="14" rx="5" fill="#E60012" stroke="#FFFFFF" stroke-width="1.5"/>
                         <circle cx="130" cy="41" r="1.5" fill="#99000C"/>
@@ -673,20 +713,15 @@
                     </g>
                 </svg>`;
             }
-            // Aspirado y Limpieza Interior
             if (catId === 'cat-2') {
                 return `
                 <svg viewBox="0 0 280 110" xmlns="http://www.w3.org/2000/svg">
                     <line x1="15" y1="88" x2="265" y2="88" stroke="#282830" stroke-width="2"/>
-                    <!-- Asientos y cabina -->
                     <path d="M55 82 L68 38 Q72 28 84 28 L94 28 L90 72 L132 72 L132 82 Z" fill="#1d1d24" stroke="#9CA3AF" stroke-width="1.8"/>
                     <path d="M135 82 L148 38 Q152 28 164 28 L174 28 L170 72 L212 72 L212 82 Z" fill="#1d1d24" stroke="#9CA3AF" stroke-width="1.8"/>
-                    <!-- Alfombra -->
                     <rect x="45" y="82" width="190" height="5" rx="2" fill="#2c2c35"/>
-                    <!-- Partículas de polvo -->
                     <circle cx="115" cy="76" r="2" fill="#D1D5DB" class="anim-dust-1"/>
                     <circle cx="128" cy="78" r="1.6" fill="#9CA3AF" class="anim-dust-2"/>
-                    <!-- Boquilla aspiradora -->
                     <g class="anim-vac">
                         <path d="M118 22 C118 42, 125 52, 125 62" fill="none" stroke="#E60012" stroke-width="5" stroke-linecap="round"/>
                         <polygon points="113,68 137,68 131,60 119,60" fill="#D1D5DB"/>
@@ -694,20 +729,17 @@
                     </g>
                 </svg>`;
             }
-            // Lavado Completo: Exterior + Interior
             if (catId === 'cat-3') {
                 return `
                 <svg viewBox="0 0 280 110" xmlns="http://www.w3.org/2000/svg">
                     <line x1="10" y1="88" x2="270" y2="88" stroke="#282830" stroke-width="2"/>
                     <line x1="140" y1="14" x2="140" y2="94" stroke="#E60012" stroke-width="1.5" stroke-dasharray="4 4"/>
-                    <!-- Lado izquierdo: Exterior -->
                     <text x="70" y="20" fill="#D1D5DB" font-size="9" text-anchor="middle" font-family="Orbitron, sans-serif">EXTERIOR</text>
                     <path d="M22 72 L30 56 Q38 48 64 46 L108 46 Q118 48 122 58 L122 72 Z" fill="#1f2026" stroke="#D1D5DB" stroke-width="1.5"/>
                     <circle cx="48" cy="73" r="8" fill="#0d0d10" stroke="#E60012" stroke-width="2"/>
                     <circle cx="102" cy="73" r="8" fill="#0d0d10" stroke="#E60012" stroke-width="2"/>
                     <circle cx="52" cy="38" r="3.5" fill="#fff" class="anim-bubble-1"/>
                     <circle cx="88" cy="36" r="4" fill="#60A5FA" class="anim-drop-2"/>
-                    <!-- Lado derecho: Interior -->
                     <text x="210" y="20" fill="#D1D5DB" font-size="9" text-anchor="middle" font-family="Orbitron, sans-serif">INTERIOR</text>
                     <path d="M172 78 L180 44 L196 44 L194 70 L226 70 L226 78 Z" fill="#1f2026" stroke="#9CA3AF" stroke-width="1.5"/>
                     <g class="anim-vac">
@@ -716,11 +748,9 @@
                     </g>
                 </svg>`;
             }
-            // Detailing y Tratamientos: Pulidora + brillo
             if (catId === 'cat-5') {
                 return `
                 <svg viewBox="0 0 280 110" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Panel de pintura -->
                     <rect x="35" y="54" width="210" height="30" rx="8" fill="url(#paintGrad)" stroke="#9CA3AF" stroke-width="1.5"/>
                     <defs>
                         <linearGradient id="paintGrad" x1="0" y1="0" x2="1" y2="0">
@@ -729,14 +759,12 @@
                             <stop offset="100%" stop-color="#141418"/>
                         </linearGradient>
                     </defs>
-                    <!-- Destellos -->
                     <g class="anim-shine-1" transform="translate(80, 62)">
                         <path d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5 Z" fill="#FACC15"/>
                     </g>
                     <g class="anim-shine-2" transform="translate(200, 66)">
                         <path d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" fill="#FFFFFF"/>
                     </g>
-                    <!-- Pulidora -->
                     <g class="anim-polisher">
                         <circle cx="140" cy="54" r="14" fill="#E60012" stroke="#FFFFFF" stroke-width="1.5"/>
                         <circle cx="140" cy="54" r="5" fill="#141417"/>
@@ -745,7 +773,6 @@
                     </g>
                 </svg>`;
             }
-            // Lavado de Motos
             if (catId === 'cat-6') {
                 return `
                 <svg viewBox="0 0 280 110" xmlns="http://www.w3.org/2000/svg">
@@ -753,7 +780,6 @@
                     <circle cx="110" cy="24" r="2.5" fill="#60A5FA" class="anim-drop-1"/>
                     <circle cx="160" cy="18" r="2.5" fill="#93C5FD" class="anim-drop-2"/>
                     <circle cx="135" cy="40" r="4" fill="#FFFFFF" fill-opacity="0.7" class="anim-bubble-1"/>
-                    <!-- Moto -->
                     <circle cx="96" cy="72" r="15" fill="#0d0d10" stroke="#D1D5DB" stroke-width="3"/>
                     <circle cx="96" cy="72" r="5" fill="#E60012"/>
                     <circle cx="186" cy="72" r="15" fill="#0d0d10" stroke="#D1D5DB" stroke-width="3"/>
@@ -765,14 +791,11 @@
                     </g>
                 </svg>`;
             }
-            // Servicio a Domicilio: Motocicleta + bolso negro tipo Uber + productos llegando a la vivienda
             if (catId === 'cat-7') {
                 return `
                 <svg viewBox="0 0 280 110" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Calle -->
                     <line x1="0" y1="88" x2="280" y2="88" stroke="#282830" stroke-width="3"/>
                     <line x1="10" y1="88" x2="270" y2="88" stroke="#4B5563" stroke-width="1" stroke-dasharray="10 8"/>
-                    <!-- Casa destino (derecha) -->
                     <g transform="translate(204, 24)">
                         <polygon points="0,24 32,0 64,24" fill="#E60012" stroke="#D1D5DB" stroke-width="1.2"/>
                         <rect x="8" y="24" width="48" height="40" fill="#18181f" stroke="#D1D5DB" stroke-width="1.5"/>
@@ -780,24 +803,18 @@
                         <rect x="13" y="30" width="9" height="9" fill="#FACC15" fill-opacity="0.8"/>
                         <rect x="42" y="30" width="9" height="9" fill="#FACC15" fill-opacity="0.8"/>
                     </g>
-                    <!-- Moto con bolso negro tipo Uber (editable fácilmente cuando cambies a caja) -->
                     <g class="anim-moto-arrive" transform="translate(65, 22)">
-                        <!-- Ruedas -->
                         <circle cx="24" cy="54" r="11" fill="#0d0d10" stroke="#D1D5DB" stroke-width="2.5"/>
                         <circle cx="24" cy="54" r="3.5" fill="#E60012"/>
                         <circle cx="76" cy="54" r="11" fill="#0d0d10" stroke="#D1D5DB" stroke-width="2.5"/>
                         <circle cx="76" cy="54" r="3.5" fill="#E60012"/>
-                        <!-- Cuadro moto -->
                         <path d="M24 54 L42 36 L66 36 L76 54 M60 36 L68 24 L76 24" fill="none" stroke="#D1D5DB" stroke-width="2.8" stroke-linecap="round"/>
                         <path d="M40 35 Q54 27 65 35 Z" fill="#E60012"/>
-                        <!-- Bolso negro tipo Uber -->
                         <rect x="4" y="14" width="28" height="26" rx="4" fill="#111114" stroke="#9CA3AF" stroke-width="1.6"/>
                         <line x1="4" y1="22" x2="32" y2="22" stroke="#E60012" stroke-width="1.5"/>
-                        <!-- Botellas / productos de detailing asomando -->
                         <rect x="9" y="8" width="5" height="7" rx="1" fill="#FACC15"/>
                         <rect x="16" y="6" width="5" height="9" rx="1" fill="#E60012"/>
                         <rect x="23" y="9" width="4" height="6" rx="1" fill="#D1D5DB"/>
-                        <!-- Conductor -->
                         <circle cx="48" cy="14" r="5" fill="#D1D5DB"/>
                         <path d="M48 19 L46 33 L58 30" fill="none" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round"/>
                     </g>
@@ -806,95 +823,93 @@
             return '';
         }
 
-        // ============================================================
-        // ILUSTRACIONES DIFERENCIADAS POR TIPO DE VEHÍCULO
-        // ============================================================
+        // Siluetas de vehículos diferenciadas
+        function getVehicleSVG(type) {
+            if (type === 'fullsize') {
+                return `<svg viewBox="0 0 180 54" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="6" y1="45" x2="174" y2="45" stroke="#282830" stroke-width="1.5"/>
+                    <path d="M10 38 L10 21 L76 21 L88 9 L128 9 L138 21 L168 23 L170 38 Z" fill="#1c1c22" stroke="#D1D5DB" stroke-width="1.8" stroke-linejoin="round"/>
+                    <rect x="90" y="12" width="18" height="8" rx="1" fill="#0d0d10" stroke="#9CA3AF" stroke-width="1"/>
+                    <rect x="111" y="12" width="18" height="8" rx="1" fill="#0d0d10" stroke="#9CA3AF" stroke-width="1"/>
+                    <circle cx="40" cy="39" r="7.5" fill="#0d0d10" stroke="#D1D5DB" stroke-width="2"/>
+                    <circle cx="40" cy="39" r="3" fill="#E60012"/>
+                    <circle cx="142" cy="39" r="7.5" fill="#0d0d10" stroke="#D1D5DB" stroke-width="2"/>
+                    <circle cx="142" cy="39" r="3" fill="#E60012"/>
+                </svg>`;
+            }
+            if (type === 'pickup') {
+                return `<svg viewBox="0 0 180 54" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="10" y1="45" x2="170" y2="45" stroke="#282830" stroke-width="1.5"/>
+                    <path d="M22 38 L22 24 L80 24 L90 12 L122 12 L132 24 L158 26 L160 38 Z" fill="#1c1c22" stroke="#D1D5DB" stroke-width="1.8" stroke-linejoin="round"/>
+                    <rect x="92" y="15" width="15" height="8" rx="1" fill="#0d0d10" stroke="#9CA3AF" stroke-width="1"/>
+                    <rect x="110" y="15" width="14" height="8" rx="1" fill="#0d0d10" stroke="#9CA3AF" stroke-width="1"/>
+                    <circle cx="48" cy="39" r="7" fill="#0d0d10" stroke="#D1D5DB" stroke-width="2"/>
+                    <circle cx="48" cy="39" r="2.6" fill="#E60012"/>
+                    <circle cx="136" cy="39" r="7" fill="#0d0d10" stroke="#D1D5DB" stroke-width="2"/>
+                    <circle cx="136" cy="39" r="2.6" fill="#E60012"/>
+                </svg>`;
+            }
+            if (type === 'suv') {
+                return `<svg viewBox="0 0 180 54" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="12" y1="45" x2="168" y2="45" stroke="#282830" stroke-width="1.5"/>
+                    <path d="M28 38 L32 14 L112 14 L126 24 L152 26 L154 38 Z" fill="#1c1c22" stroke="#D1D5DB" stroke-width="1.8" stroke-linejoin="round"/>
+                    <rect x="38" y="18" width="21" height="8" rx="1" fill="#0d0d10" stroke="#9CA3AF" stroke-width="1"/>
+                    <rect x="63" y="18" width="21" height="8" rx="1" fill="#0d0d10" stroke="#9CA3AF" stroke-width="1"/>
+                    <rect x="88" y="18" width="21" height="8" rx="1" fill="#0d0d10" stroke="#9CA3AF" stroke-width="1"/>
+                    <circle cx="52" cy="39" r="7" fill="#0d0d10" stroke="#D1D5DB" stroke-width="2"/>
+                    <circle cx="52" cy="39" r="2.6" fill="#E60012"/>
+                    <circle cx="128" cy="39" r="7" fill="#0d0d10" stroke="#D1D5DB" stroke-width="2"/>
+                    <circle cx="128" cy="39" r="2.6" fill="#E60012"/>
+                </svg>`;
+            }
+            return `<svg viewBox="0 0 180 54" xmlns="http://www.w3.org/2000/svg">
+                <line x1="12" y1="45" x2="168" y2="45" stroke="#282830" stroke-width="1.5"/>
+                <path d="M16 38 L20 20 L54 20 L64 28 L76 30 L78 38 Z" fill="#1c1c22" stroke="#D1D5DB" stroke-width="1.5" stroke-linejoin="round"/>
+                <circle cx="30" cy="39" r="5.8" fill="#0d0d10" stroke="#D1D5DB" stroke-width="1.8"/>
+                <circle cx="62" cy="39" r="5.8" fill="#0d0d10" stroke="#D1D5DB" stroke-width="1.8"/>
+                <path d="M92 38 L96 29 L109 20 L142 20 L152 28 L166 30 L168 38 Z" fill="#1c1c22" stroke="#D1D5DB" stroke-width="1.5" stroke-linejoin="round"/>
+                <circle cx="110" cy="39" r="5.8" fill="#0d0d10" stroke="#D1D5DB" stroke-width="1.8"/>
+                <circle cx="150" cy="39" r="5.8" fill="#0d0d10" stroke="#D1D5DB" stroke-width="1.8"/>
+            </svg>`;
+        }
+
         function getVehicleIllustrationHTML(serviceName) {
             const name = serviceName.toLowerCase();
-            if (name.includes('pick-up full size') || name.includes('full size')) {
-                return {
-                    label: 'Pick-up Full Size',
-                    examples: 'Ej: Ford F-150, Toyota Tundra, RAM 1500',
-                    svg: `<svg viewBox="0 0 220 60" xmlns="http://www.w3.org/2000/svg">
-                        <line x1="8" y1="50" x2="212" y2="50" stroke="#282830" stroke-width="1.5"/>
-                        <path d="M16 42 L16 24 L92 24 L106 10 L154 10 L166 24 L204 26 L206 42 Z" fill="#1c1c22" stroke="#D1D5DB" stroke-width="1.8" stroke-linejoin="round"/>
-                        <rect x="108" y="13" width="22" height="10" rx="1" fill="#0d0d10" stroke="#9CA3AF" stroke-width="1"/>
-                        <rect x="134" y="13" width="22" height="10" rx="1" fill="#0d0d10" stroke="#9CA3AF" stroke-width="1"/>
-                        <rect x="198" y="29" width="7" height="4" rx="1" fill="#E60012"/>
-                        <circle cx="52" cy="43" r="9" fill="#0d0d10" stroke="#D1D5DB" stroke-width="2.2"/>
-                        <circle cx="52" cy="43" r="3.5" fill="#E60012"/>
-                        <circle cx="172" cy="43" r="9" fill="#0d0d10" stroke="#D1D5DB" stroke-width="2.2"/>
-                        <circle cx="172" cy="43" r="3.5" fill="#E60012"/>
-                    </svg>`
-                };
+            if (name.includes('full size')) {
+                return { label: 'Pick-up Full Size', examples: 'Ej: Ford F-150, Tundra, RAM 1500', svg: getVehicleSVG('fullsize') };
             }
             if (name.includes('pick-up')) {
-                return {
-                    label: 'Pick-up Convencional',
-                    examples: 'Ej: Toyota Hilux, Nissan NP300, Isuzu D-Max',
-                    svg: `<svg viewBox="0 0 220 60" xmlns="http://www.w3.org/2000/svg">
-                        <line x1="12" y1="50" x2="208" y2="50" stroke="#282830" stroke-width="1.5"/>
-                        <path d="M28 42 L28 27 L98 27 L110 14 L148 14 L160 27 L192 29 L194 42 Z" fill="#1c1c22" stroke="#D1D5DB" stroke-width="1.8" stroke-linejoin="round"/>
-                        <rect x="112" y="17" width="18" height="9" rx="1" fill="#0d0d10" stroke="#9CA3AF" stroke-width="1"/>
-                        <rect x="133" y="17" width="18" height="9" rx="1" fill="#0d0d10" stroke="#9CA3AF" stroke-width="1"/>
-                        <rect x="186" y="31" width="7" height="3.5" rx="1" fill="#E60012"/>
-                        <circle cx="60" cy="43" r="8" fill="#0d0d10" stroke="#D1D5DB" stroke-width="2"/>
-                        <circle cx="60" cy="43" r="3" fill="#E60012"/>
-                        <circle cx="164" cy="43" r="8" fill="#0d0d10" stroke="#D1D5DB" stroke-width="2"/>
-                        <circle cx="164" cy="43" r="3" fill="#E60012"/>
-                    </svg>`
-                };
+                return { label: 'Pick-up Convencional', examples: 'Ej: Hilux, NP300, D-Max', svg: getVehicleSVG('pickup') };
             }
             if (name.includes('suv')) {
-                return {
-                    label: 'SUV',
-                    examples: 'Ej: Toyota RAV4, Hyundai Tucson, Suzuki Vitara',
-                    svg: `<svg viewBox="0 0 220 60" xmlns="http://www.w3.org/2000/svg">
-                        <line x1="14" y1="50" x2="206" y2="50" stroke="#282830" stroke-width="1.5"/>
-                        <path d="M36 42 L40 16 L136 16 L154 27 L186 29 L188 42 Z" fill="#1c1c22" stroke="#D1D5DB" stroke-width="1.8" stroke-linejoin="round"/>
-                        <rect x="46" y="20" width="26" height="9" rx="1" fill="#0d0d10" stroke="#9CA3AF" stroke-width="1"/>
-                        <rect x="76" y="20" width="26" height="9" rx="1" fill="#0d0d10" stroke="#9CA3AF" stroke-width="1"/>
-                        <rect x="106" y="20" width="28" height="9" rx="1" fill="#0d0d10" stroke="#9CA3AF" stroke-width="1"/>
-                        <rect x="180" y="31" width="7" height="3.5" rx="1" fill="#E60012"/>
-                        <circle cx="66" cy="43" r="8.2" fill="#0d0d10" stroke="#D1D5DB" stroke-width="2"/>
-                        <circle cx="66" cy="43" r="3" fill="#E60012"/>
-                        <circle cx="158" cy="43" r="8.2" fill="#0d0d10" stroke="#D1D5DB" stroke-width="2"/>
-                        <circle cx="158" cy="43" r="3" fill="#E60012"/>
-                    </svg>`
-                };
+                return { label: 'SUV', examples: 'Ej: RAV4, Tucson, Vitara', svg: getVehicleSVG('suv') };
             }
             if (name.includes('sedán') || name.includes('hatchback')) {
-                return {
-                    label: 'Sedán / Hatchback',
-                    examples: 'Ej: Toyota Corolla, Yaris, Hyundai Accent, Rio',
-                    svg: `<svg viewBox="0 0 220 60" xmlns="http://www.w3.org/2000/svg">
-                        <line x1="12" y1="50" x2="208" y2="50" stroke="#282830" stroke-width="1.5"/>
-                        <!-- Hatchback (izq) -->
-                        <path d="M18 42 L22 22 L66 22 L78 31 L92 33 L94 42 Z" fill="#1c1c22" stroke="#D1D5DB" stroke-width="1.5" stroke-linejoin="round"/>
-                        <rect x="27" y="25" width="18" height="7" rx="1" fill="#0d0d10" stroke="#9CA3AF" stroke-width="0.9"/>
-                        <rect x="49" y="25" width="17" height="7" rx="1" fill="#0d0d10" stroke="#9CA3AF" stroke-width="0.9"/>
-                        <circle cx="34" cy="43" r="6.5" fill="#0d0d10" stroke="#D1D5DB" stroke-width="1.8"/>
-                        <circle cx="76" cy="43" r="6.5" fill="#0d0d10" stroke="#D1D5DB" stroke-width="1.8"/>
-                        <!-- Sedán (der) -->
-                        <path d="M112 42 L116 32 L132 22 L172 22 L184 31 L202 33 L204 42 Z" fill="#1c1c22" stroke="#D1D5DB" stroke-width="1.5" stroke-linejoin="round"/>
-                        <rect x="135" y="25" width="17" height="7" rx="1" fill="#0d0d10" stroke="#9CA3AF" stroke-width="0.9"/>
-                        <rect x="155" y="25" width="17" height="7" rx="1" fill="#0d0d10" stroke="#9CA3AF" stroke-width="0.9"/>
-                        <circle cx="132" cy="43" r="6.5" fill="#0d0d10" stroke="#D1D5DB" stroke-width="1.8"/>
-                        <circle cx="182" cy="43" r="6.5" fill="#0d0d10" stroke="#D1D5DB" stroke-width="1.8"/>
-                    </svg>`
-                };
+                return { label: 'Sedán / Hatchback', examples: 'Ej: Corolla, Yaris, Accent, Rio', svg: getVehicleSVG('sedan') };
             }
             return null;
         }
 
-        // Variables globales
+        function matchesVehicleFilter(serviceName, vehFilter) {
+            if (!vehFilter) return true;
+            const n = serviceName.toLowerCase();
+            const isVehSpecific = n.includes('sedán') || n.includes('hatchback') || n.includes('suv') || n.includes('pick-up') || n.includes('full size');
+            if (!isVehSpecific) return true;
+            if (vehFilter === 'sedan') return n.includes('sedán') || n.includes('hatchback');
+            if (vehFilter === 'suv') return n.includes('suv');
+            if (vehFilter === 'pickup') return n.includes('pick-up') && !n.includes('full size');
+            if (vehFilter === 'fullsize') return n.includes('full size');
+            return true;
+        }
+
+        // Datos iniciales
         let categorias = [
-            { id: "cat-1", icono: "🚿", titulo: "LAVADO EXTERIOR", subtext: "Incluye únicamente el lavado exterior, limpieza de aros y llantas, enjuague y secado. No incluye aspirado, encerado ni limpieza interior." },
-            { id: "cat-2", icono: "🧹", titulo: "ASPIRADO Y LIMPIEZA INTERIOR", subtext: "Limpieza interior rápida y profunda de alfombras y asientos." },
-            { id: "cat-3", icono: "🔥", titulo: "LAVADO COMPLETO", subtext: "Incluye lavado exterior, aspirado profundo, encerado y acondicionamiento de partes negras y llantas." },
-            { id: "cat-5", icono: "✨", titulo: "DETAILING Y TRATAMIENTOS", subtext: "Servicios especializados. Dependiendo del estado de la superficie, se valora el trabajo o se requiere cotización previa." },
-            { id: "cat-6", icono: "🏍️", titulo: "LAVADO DE MOTOS", subtext: "Lavado especializado para motocicletas." },
-            { id: "cat-7", icono: "🏠", titulo: "SERVICIO A DOMICILIO", subtext: "Recargo de domicilio según zona. Funciona como un adicional al servicio seleccionado." }
+            { id: "cat-1", icono: "fa-spray-can-sparkles", titulo: "LAVADO EXTERIOR", subtext: "Incluye únicamente el lavado exterior, limpieza de aros y llantas, enjuague y secado. No incluye aspirado, encerado ni limpieza interior." },
+            { id: "cat-2", icono: "fa-wind", titulo: "ASPIRADO Y LIMPIEZA INTERIOR", subtext: "Limpieza interior rápida y profunda de alfombras y asientos." },
+            { id: "cat-3", icono: "fa-fire-flame-curved", titulo: "LAVADO COMPLETO", subtext: "Incluye lavado exterior, aspirado profundo, encerado y acondicionamiento de partes negras y llantas." },
+            { id: "cat-5", icono: "fa-wand-magic-sparkles", titulo: "DETAILING Y TRATAMIENTOS", subtext: "Servicios especializados. Dependiendo del estado de la superficie, se valora el trabajo o se requiere cotización previa." },
+            { id: "cat-6", icono: "fa-motorcycle", titulo: "LAVADO DE MOTOS", subtext: "Lavado especializado para motocicletas." },
+            { id: "cat-7", icono: "fa-house-chimney", titulo: "SERVICIO A DOMICILIO", subtext: "Recargo de domicilio según zona. Funciona como un adicional al servicio seleccionado." }
         ];
 
         let servicios = [
@@ -911,6 +926,7 @@
             { id: "15", catId: "cat-5", nombre: "Restauración y Mantenimiento de Focos", desc: "Tratamiento para eliminar opacidad y devolver claridad.", precio: 5000, badge: "Complemento" },
             { id: "16", catId: "cat-5", nombre: "Remoción de Rayones Superficiales", desc: "Tratamiento focalizado por zona pequeña para marcas leves en la pintura.", precio: 3000, badge: "Complemento" },
             { id: "17", catId: "cat-5", nombre: "Sellado Express de Brillo Hidrofóbico", desc: "Aplicación de sellador sintético Meguiar's. Aporta brillo espejo y una capa hidrofóbica que repele agua y suciedad.", precio: 4000, badge: "Complemento" },
+            { id: "20", catId: "cat-5", nombre: "Sellado cerámico líquido de alta duración", desc: "Protección avanzada para la pintura de tu vehículo con tecnología híbrida cerámica (SiO₂). Aporta un brillo profundo y crea una barrera duradera contra los rayos UV, la lluvia ácida y la suciedad. Gracias a su efecto hidrofóbico extremo, repele el agua al instante y mantiene tu auto limpio por mucho más tiempo.", precio: 5000, badge: "Complemento" },
             { id: "18", catId: "cat-6", nombre: "Lavado Premium Moto", desc: "Lavado completo, desengrasado de cadena/aros, aspirado de compartimientos y acondicionador de plásticos y llantas.", precio: 4000, badge: "" },
             { id: "19", catId: "cat-7", nombre: "Servicio a Domicilio", desc: "Recargo de domicilio desde ₡3.000, según zona. (GRATIS en 3 km para paquetes Premium).", precio: 3000, badge: "" }
         ];
@@ -918,6 +934,12 @@
         let clientes = [];
         let esAdminActivo = false;
         let resultadoUltimoEnvio = null;
+
+        // Estado del selector visual para Cotizador y Citas
+        const pickerState = {
+            cot: { catId: 'cat-1', veh: '', search: '', items: [] },
+            cita: { catId: 'cat-1', veh: '', search: '', items: [] }
+        };
 
         async function inicializarDatosEnNube() {
             try {
@@ -931,6 +953,13 @@
                 if (snapSrv.empty) {
                     for (const srv of servicios) {
                         await setDoc(doc(db, "servicios", String(srv.id)), srv);
+                    }
+                } else {
+                    // Garantiza que exista el nuevo Sellado cerámico líquido de alta duración
+                    const existeCeramico = snapSrv.docs.some(d => d.data().nombre === "Sellado cerámico líquido de alta duración");
+                    if (!existeCeramico) {
+                        const nuevo = servicios.find(s => s.id === "20");
+                        if (nuevo) await setDoc(doc(db, "servicios", "20"), nuevo);
                     }
                 }
             } catch (err) {
@@ -976,10 +1005,10 @@
                                 ${badgeHtml}
                                 ${vehHtml}
                                 <div class="flex justify-between items-start mb-2">
-                                    <h4 class="font-tech font-bold text-white text-base">${s.nombre}</h4>
+                                    <h4 class="font-tech font-bold text-white text-sm sm:text-base">${s.nombre}</h4>
                                     ${adminSrvBtn}
                                 </div>
-                                <p class="text-xs text-gray-400 mb-4">${s.desc}</p>
+                                <p class="text-xs text-gray-400 mb-4 leading-relaxed">${s.desc}</p>
                             </div>
                             <div class="border-t border-mamba-border pt-3 flex justify-between items-center">
                                 <span class="font-tech text-lg font-black text-mamba-red">₡${Number(s.precio).toLocaleString('es-CR')}</span>
@@ -1000,16 +1029,20 @@
                             <p class="text-xs text-gray-300 leading-relaxed">${cat.subtext || ''}</p>
                         </div>
                     </div>
-                ` : (cat.subtext ? `<p class="service-subtext">${cat.subtext}</p>` : '');
+                ` : (cat.subtext ? `<p class="text-xs text-gray-400 mb-4">${cat.subtext}</p>` : '');
 
                 let adminCatBtn = esAdminActivo ? `
                     <button data-action="eliminar-cat" data-id="${cat.id}" class="text-xs text-red-500 hover:text-red-400 mr-2" title="Eliminar Categoría"><i class="fas fa-trash"></i></button>
                 ` : '';
 
+                const faIcon = getCategoryFaIcon(cat.id);
                 cont.innerHTML += `
                     <div class="category-accordion ${idx === 0 ? 'active' : ''}" id="${cat.id}">
                         <div class="category-header" data-action="toggle-cat" data-id="${cat.id}">
-                            <h3 class="category-title"><span class="icon">${cat.icono}</span> ${cat.titulo}</h3>
+                            <h3 class="category-title">
+                                <i class="fas ${faIcon} text-mamba-red w-5 text-center"></i>
+                                <span>${cat.titulo}</span>
+                            </h3>
                             <div class="flex items-center gap-2">
                                 ${adminCatBtn}
                                 <span class="category-arrow"><i class="fas fa-chevron-down"></i></span>
@@ -1026,8 +1059,131 @@
             });
 
             poblarSelectCategoriasModal();
-            actualizarSelectsCotizadorGlobal();
-            actualizarSelectsCitasGlobal();
+            renderVisualPicker('cot');
+            renderVisualPicker('cita');
+        }
+
+        // Renderiza el selector visual por categorías + filtro de vehículo + buscador
+        function renderVisualPicker(mode) {
+            const root = document.getElementById(`${mode}-picker-root`);
+            if (!root) return;
+            const st = pickerState[mode];
+
+            const vehButtons = [
+                { key: 'sedan', label: 'Sedán / Hatch' },
+                { key: 'suv', label: 'SUV' },
+                { key: 'pickup', label: 'Pick-up' },
+                { key: 'fullsize', label: 'Full Size' }
+            ].map(v => `
+                <button type="button" data-picker-veh="${mode}:${v.key}" class="picker-pill ${st.veh === v.key ? 'active' : ''} p-2 flex flex-col items-center gap-1 text-center">
+                    <div class="w-full h-9">${getVehicleSVG(v.key)}</div>
+                    <span class="text-[11px] font-bold text-gray-200">${v.label}</span>
+                </button>
+            `).join('');
+
+            const catCards = categorias.map(c => `
+                <button type="button" data-picker-cat="${mode}:${c.id}" class="picker-pill ${st.catId === c.id && !st.search ? 'active' : ''} p-2.5 flex items-center gap-2 text-left">
+                    <i class="fas ${getCategoryFaIcon(c.id)} text-mamba-red text-sm w-5 text-center shrink-0"></i>
+                    <span class="text-[11px] font-bold text-gray-200 leading-tight">${c.titulo}</span>
+                </button>
+            `).join('');
+
+            let list = servicios;
+            if (st.search.trim()) {
+                const q = st.search.trim().toLowerCase();
+                list = list.filter(s => s.nombre.toLowerCase().includes(q) || (s.desc || '').toLowerCase().includes(q));
+            } else {
+                list = list.filter(s => s.catId === st.catId);
+            }
+
+            // Prioriza servicios del vehículo seleccionado
+            list = [...list].sort((a, b) => {
+                const am = matchesVehicleFilter(a.nombre, st.veh) ? 0 : 1;
+                const bm = matchesVehicleFilter(b.nombre, st.veh) ? 0 : 1;
+                return am - bm;
+            });
+
+            const cardsHtml = list.length ? list.map(s => `
+                <div class="bg-black/60 border border-mamba-border rounded-xl p-3 flex items-center justify-between gap-3 fade-in-panel">
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold text-white leading-snug">${s.nombre}</p>
+                        <p class="font-tech text-xs font-bold text-mamba-red mt-0.5">₡${Number(s.precio).toLocaleString('es-CR')}</p>
+                    </div>
+                    <button type="button" data-picker-add="${mode}:${s.id}" class="shrink-0 mamba-red-gradient hover:opacity-90 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg flex items-center gap-1">
+                        <i class="fas fa-plus"></i> Agregar
+                    </button>
+                </div>
+            `).join('') : `<p class="text-xs text-gray-500 text-center py-4">No se encontraron servicios.</p>`;
+
+            root.innerHTML = `
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-bold text-gray-300 uppercase"><i class="fas fa-car-side text-mamba-red mr-1"></i> 1. Tipo de Vehículo</label>
+                        ${st.veh ? `<button type="button" data-picker-clear-veh="${mode}" class="text-[11px] text-mamba-red hover:underline">Ver todos</button>` : ''}
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${vehButtons}</div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-xs font-bold text-gray-300 uppercase"><i class="fas fa-search text-mamba-red mr-1"></i> 2. Buscar o Elegir Categoría</label>
+                    <input type="text" data-picker-search="${mode}" value="${st.search}" placeholder="Buscar servicio (ej: cerámico, SUV, focos, moto)..." class="w-full bg-black/60 border border-mamba-border rounded-lg p-2.5 text-xs text-white focus:border-mamba-red outline-none">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">${catCards}</div>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${cardsHtml}</div>
+                </div>
+            `;
+
+            const searchEl = root.querySelector(`[data-picker-search="${mode}"]`);
+            if (searchEl) {
+                searchEl.addEventListener('input', (e) => {
+                    pickerState[mode].search = e.target.value;
+                    renderVisualPicker(mode);
+                    const nextInput = document.querySelector(`[data-picker-search="${mode}"]`);
+                    if (nextInput) {
+                        nextInput.focus();
+                        const len = nextInput.value.length;
+                        nextInput.setSelectionRange(len, len);
+                    }
+                });
+            }
+
+            renderSelectedItems(mode);
+        }
+
+        function renderSelectedItems(mode) {
+            const listEl = document.getElementById(`${mode}-selected-list`);
+            const countEl = document.getElementById(`${mode}-selected-count`);
+            const items = pickerState[mode].items;
+
+            if (countEl) countEl.textContent = `${items.reduce((a, b) => a + b.qty, 0)} agregados`;
+            if (!listEl) return;
+
+            if (items.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-gray-500 bg-black/40 border border-dashed border-mamba-border rounded-xl p-3 text-center">Aún no has agregado servicios.</p>`;
+            } else {
+                listEl.innerHTML = items.map(it => `
+                    <div class="bg-black/60 border border-mamba-border rounded-xl p-3 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-white truncate">${it.nombre}</p>
+                            <p class="text-[11px] text-gray-400">₡${Number(it.precio).toLocaleString('es-CR')} c/u • <span class="text-mamba-red font-bold">₡${(it.precio * it.qty).toLocaleString('es-CR')}</span></p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" data-item-dec="${mode}:${it.id}" class="w-7 h-7 rounded-lg bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold">-</button>
+                            <span class="w-6 text-center text-xs font-bold text-white">${it.qty}</span>
+                            <button type="button" data-item-inc="${mode}:${it.id}" class="w-7 h-7 rounded-lg bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold">+</button>
+                            <button type="button" data-item-del="${mode}:${it.id}" class="w-7 h-7 rounded-lg bg-red-950/60 hover:bg-red-900 text-red-400 text-xs"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            if (mode === 'cot') {
+                const total = items.reduce((sum, it) => sum + (it.precio * it.qty), 0);
+                const totalEl = document.getElementById('cot-lav-total-visual');
+                if (totalEl) totalEl.textContent = '₡' + total.toLocaleString('es-CR');
+            }
         }
 
         function poblarSelectCategoriasModal() {
@@ -1036,51 +1192,6 @@
             sel.innerHTML = '';
             categorias.forEach(c => {
                 sel.innerHTML += `<option value="${c.id}">${c.titulo}</option>`;
-            });
-        }
-
-        function actualizarSelectsCitasGlobal() {
-            document.querySelectorAll('.cita-select-srv').forEach(select => {
-                const valorActual = select.value;
-                select.innerHTML = '<option value="">Selecciona servicio...</option>';
-                categorias.forEach(cat => {
-                    const srvs = servicios.filter(s => s.catId === cat.id);
-                    if (srvs.length > 0) {
-                        let optGroup = document.createElement('optgroup');
-                        optGroup.label = `${cat.icono} ${cat.titulo}`;
-                        srvs.forEach(s => {
-                            let opt = document.createElement('option');
-                            opt.value = s.nombre;
-                            opt.textContent = `${s.nombre} (₡${Number(s.precio).toLocaleString('es-CR')})`;
-                            optGroup.appendChild(opt);
-                        });
-                        select.appendChild(optGroup);
-                    }
-                });
-                select.value = valorActual;
-            });
-        }
-
-        function actualizarSelectsCotizadorGlobal() {
-            document.querySelectorAll('.cot-select-srv').forEach(select => {
-                const valorActual = select.value;
-                select.innerHTML = '<option value="">Selecciona servicio...</option>';
-                categorias.forEach(cat => {
-                    const srvs = servicios.filter(s => s.catId === cat.id);
-                    if (srvs.length > 0) {
-                        let optGroup = document.createElement('optgroup');
-                        optGroup.label = `${cat.icono} ${cat.titulo}`;
-                        srvs.forEach(s => {
-                            let opt = document.createElement('option');
-                            opt.value = s.id;
-                            opt.setAttribute('data-precio', s.precio);
-                            opt.textContent = `${s.nombre} (₡${Number(s.precio).toLocaleString('es-CR')})`;
-                            optGroup.appendChild(opt);
-                        });
-                        select.appendChild(optGroup);
-                    }
-                });
-                select.value = valorActual;
             });
         }
 
@@ -1108,7 +1219,68 @@
             });
         }
 
+        // Delegación global de clics
         document.addEventListener('click', async (e) => {
+            const pv = e.target.closest('[data-picker-veh]');
+            if (pv) {
+                const [mode, veh] = pv.getAttribute('data-picker-veh').split(':');
+                pickerState[mode].veh = (pickerState[mode].veh === veh) ? '' : veh;
+                renderVisualPicker(mode);
+                return;
+            }
+            const pcv = e.target.closest('[data-picker-clear-veh]');
+            if (pcv) {
+                const mode = pcv.getAttribute('data-picker-clear-veh');
+                pickerState[mode].veh = '';
+                renderVisualPicker(mode);
+                return;
+            }
+            const pc = e.target.closest('[data-picker-cat]');
+            if (pc) {
+                const [mode, catId] = pc.getAttribute('data-picker-cat').split(':');
+                pickerState[mode].catId = catId;
+                pickerState[mode].search = '';
+                renderVisualPicker(mode);
+                return;
+            }
+            const pa = e.target.closest('[data-picker-add]');
+            if (pa) {
+                const [mode, id] = pa.getAttribute('data-picker-add').split(':');
+                const srv = servicios.find(x => String(x.id) === String(id));
+                if (!srv) return;
+                const existing = pickerState[mode].items.find(x => String(x.id) === String(id));
+                if (existing) existing.qty += 1;
+                else pickerState[mode].items.push({ id: srv.id, nombre: srv.nombre, precio: Number(srv.precio), qty: 1 });
+                renderSelectedItems(mode);
+                return;
+            }
+            const inc = e.target.closest('[data-item-inc]');
+            if (inc) {
+                const [mode, id] = inc.getAttribute('data-item-inc').split(':');
+                const it = pickerState[mode].items.find(x => String(x.id) === String(id));
+                if (it) it.qty += 1;
+                renderSelectedItems(mode);
+                return;
+            }
+            const dec = e.target.closest('[data-item-dec]');
+            if (dec) {
+                const [mode, id] = dec.getAttribute('data-item-dec').split(':');
+                const it = pickerState[mode].items.find(x => String(x.id) === String(id));
+                if (it) {
+                    if (it.qty > 1) it.qty -= 1;
+                    else pickerState[mode].items = pickerState[mode].items.filter(x => String(x.id) !== String(id));
+                }
+                renderSelectedItems(mode);
+                return;
+            }
+            const del = e.target.closest('[data-item-del]');
+            if (del) {
+                const [mode, id] = del.getAttribute('data-item-del').split(':');
+                pickerState[mode].items = pickerState[mode].items.filter(x => String(x.id) !== String(id));
+                renderSelectedItems(mode);
+                return;
+            }
+
             const target = e.target.closest('[data-action]');
             if (!target) return;
             const action = target.getAttribute('data-action');
@@ -1140,11 +1312,7 @@
             } else if (action === 'eliminar-srv') {
                 if (!esAdminActivo) return;
                 if (confirm('¿Borrar este servicio?')) {
-                    try {
-                        await deleteDoc(doc(db, "servicios", String(id)));
-                    } catch (err) {
-                        console.error("Error al borrar en Firestore:", err);
-                    }
+                    try { await deleteDoc(doc(db, "servicios", String(id))); } catch (err) { console.error(err); }
                     servicios = servicios.filter(x => x.id != id);
                     renderCategoriasYServicios();
                 }
@@ -1157,9 +1325,7 @@
                         for (const s of serviciosAEliminar) {
                             await deleteDoc(doc(db, "servicios", String(s.id)));
                         }
-                    } catch (err) {
-                        console.error("Error al borrar categoría:", err);
-                    }
+                    } catch (err) { console.error(err); }
                 }
             } else if (action === 'editar-cli') {
                 if (!esAdminActivo) return;
@@ -1175,11 +1341,7 @@
             } else if (action === 'eliminar-cli') {
                 if (!esAdminActivo) return;
                 if (confirm('¿Eliminar este cliente?')) {
-                    try {
-                        await deleteDoc(doc(db, "clientes", String(id)));
-                    } catch (err) {
-                        console.error("Error al eliminar cliente:", err);
-                    }
+                    try { await deleteDoc(doc(db, "clientes", String(id))); } catch (err) { console.error(err); }
                     renderClientes();
                 }
             }
@@ -1187,8 +1349,8 @@
 
         // Navegación principal
         document.getElementById('btn-modulo-lavado').addEventListener('click', () => {
-            document.getElementById('btn-modulo-lavado').className = "main-nav-btn active px-6 py-2.5 rounded-xl font-tech text-xs sm:text-sm font-bold tracking-wider transition border border-mamba-border flex items-center gap-2";
-            document.getElementById('btn-modulo-mensajeria').className = "main-nav-btn px-6 py-2.5 rounded-xl font-tech text-xs sm:text-sm font-bold tracking-wider transition border border-mamba-border flex items-center gap-2 bg-gray-900 text-gray-400 hover:text-white";
+            document.getElementById('btn-modulo-lavado').className = "main-nav-btn active px-4 sm:px-6 py-2.5 rounded-xl font-tech text-[11px] sm:text-sm font-bold tracking-wider transition border border-mamba-border flex items-center gap-2";
+            document.getElementById('btn-modulo-mensajeria').className = "main-nav-btn px-4 sm:px-6 py-2.5 rounded-xl font-tech text-[11px] sm:text-sm font-bold tracking-wider transition border border-mamba-border flex items-center gap-2 bg-gray-900 text-gray-400 hover:text-white";
             document.getElementById('subnav-lavado').classList.remove('hidden');
             document.getElementById('subnav-mensajeria').classList.add('hidden');
             document.getElementById('seccion-modulo-lavado').classList.remove('hidden');
@@ -1196,8 +1358,8 @@
         });
 
         document.getElementById('btn-modulo-mensajeria').addEventListener('click', () => {
-            document.getElementById('btn-modulo-mensajeria').className = "main-nav-btn active px-6 py-2.5 rounded-xl font-tech text-xs sm:text-sm font-bold tracking-wider transition border border-mamba-border flex items-center gap-2";
-            document.getElementById('btn-modulo-lavado').className = "main-nav-btn px-6 py-2.5 rounded-xl font-tech text-xs sm:text-sm font-bold tracking-wider transition border border-mamba-border flex items-center gap-2 bg-gray-900 text-gray-400 hover:text-white";
+            document.getElementById('btn-modulo-mensajeria').className = "main-nav-btn active px-4 sm:px-6 py-2.5 rounded-xl font-tech text-[11px] sm:text-sm font-bold tracking-wider transition border border-mamba-border flex items-center gap-2";
+            document.getElementById('btn-modulo-lavado').className = "main-nav-btn px-4 sm:px-6 py-2.5 rounded-xl font-tech text-[11px] sm:text-sm font-bold tracking-wider transition border border-mamba-border flex items-center gap-2 bg-gray-900 text-gray-400 hover:text-white";
             document.getElementById('subnav-mensajeria').classList.remove('hidden');
             document.getElementById('subnav-lavado').classList.add('hidden');
             document.getElementById('seccion-modulo-mensajeria').classList.remove('hidden');
@@ -1231,7 +1393,7 @@
         document.getElementById('subtab-msg-calculadora').addEventListener('click', () => switchTabMsg('calculadora'));
         document.getElementById('subtab-msg-cotizacion').addEventListener('click', () => switchTabMsg('cotizacion'));
 
-        // Toggle Admin
+        // Admin
         document.getElementById('btn-admin-toggle').addEventListener('click', () => {
             const subtabClientes = document.getElementById('subtab-lav-clientes');
             const btnAgregarSrv = document.getElementById('btn-agregar-servicio-admin');
@@ -1239,13 +1401,11 @@
 
             if (subtabClientes.classList.contains('hidden')) {
                 const pin = prompt("Ingresa la clave de administrador:");
-                if (pin && pin.toLowerCase() === "justin248".toLowerCase()) {
+                if (pin && pin.toLowerCase() === "justin248") {
                     esAdminActivo = true;
                     subtabClientes.classList.remove('hidden');
-                    btnAgregarSrv.classList.remove('hidden');
-                    btnAgregarSrv.classList.add('flex');
-                    btnAgregarCat.classList.remove('hidden');
-                    btnAgregarCat.classList.add('flex');
+                    btnAgregarSrv.classList.remove('hidden'); btnAgregarSrv.classList.add('flex');
+                    btnAgregarCat.classList.remove('hidden'); btnAgregarCat.classList.add('flex');
                     document.getElementById('btn-modulo-lavado').click();
                     switchTabLav('servicios');
                     renderCategoriasYServicios();
@@ -1256,10 +1416,8 @@
             } else {
                 esAdminActivo = false;
                 subtabClientes.classList.add('hidden');
-                btnAgregarSrv.classList.add('hidden');
-                btnAgregarSrv.classList.remove('flex');
-                btnAgregarCat.classList.add('hidden');
-                btnAgregarCat.classList.remove('flex');
+                btnAgregarSrv.classList.add('hidden'); btnAgregarSrv.classList.remove('flex');
+                btnAgregarCat.classList.add('hidden'); btnAgregarCat.classList.remove('flex');
                 switchTabLav('servicios');
                 renderCategoriasYServicios();
                 alert("Modo administrador oculto.");
@@ -1270,7 +1428,7 @@
             if (!esAdminActivo) return;
             const titulo = prompt("Nombre de la nueva categoría:");
             if (!titulo) return;
-            const icono = prompt("Ícono emoji para la categoría (Ej: 🧼, 🚗, 🛡️):") || "🚗";
+            const icono = prompt("Clase de ícono FontAwesome (Ej: fa-soap, fa-car):") || "fa-car";
             const subtext = prompt("Descripción breve de la categoría (Opcional):") || "";
             const newCat = { id: "cat-" + Date.now(), icono, titulo: titulo.toUpperCase(), subtext };
             await setDoc(doc(db, "categorias", String(newCat.id)), newCat);
@@ -1301,25 +1459,18 @@
             const desc = document.getElementById('srv-desc').value;
             const precio = parseFloat(document.getElementById('srv-precio').value);
             const badge = document.getElementById('srv-badge').value;
-
             const servicioIdFinal = id ? String(id) : String(Date.now());
             const servicioObj = { id: servicioIdFinal, catId, nombre, desc, precio, badge };
 
-            try {
-                await setDoc(doc(db, "servicios", servicioIdFinal), servicioObj);
-            } catch (err) {
-                console.error("Error al guardar en Firestore:", err);
-            }
-
+            try { await setDoc(doc(db, "servicios", servicioIdFinal), servicioObj); } catch (err) { console.error(err); }
             const index = servicios.findIndex(x => x.id == servicioIdFinal);
             if (index >= 0) servicios[index] = servicioObj;
             else servicios.push(servicioObj);
-
             document.getElementById('modal-servicio').classList.add('hidden');
             renderCategoriasYServicios();
         });
 
-        // Cotizador
+        // Vehículos y placas en Cotizador
         function agregarVehiculoCotizacion(modelo = '', placa = '') {
             const cont = document.getElementById('cot-vehiculos-container');
             const div = document.createElement('div');
@@ -1332,76 +1483,9 @@
             div.querySelector('.btn-del-veh').addEventListener('click', () => div.remove());
             cont.appendChild(div);
         }
-
         document.getElementById('btn-add-vehiculo-cot').addEventListener('click', () => agregarVehiculoCotizacion());
 
-        function agregarFilaServicioCotizacion() {
-            const cont = document.getElementById('cot-servicios-container');
-            const div = document.createElement('div');
-            div.className = 'flex gap-2 items-center cot-srv-row bg-black/40 p-2 rounded-lg border border-mamba-border';
-            div.innerHTML = `
-                <select class="cot-select-srv w-1/2 bg-black/60 border border-mamba-border rounded-lg p-2 text-xs text-white">
-                    <option value="">Selecciona servicio...</option>
-                </select>
-                <div class="w-1/4 flex items-center gap-1">
-                    <span class="text-[10px] text-gray-400">Cant:</span>
-                    <input type="number" min="1" value="1" class="cot-srv-cant w-full bg-black/60 border border-mamba-border rounded-lg p-2 text-xs text-white">
-                </div>
-                <input type="number" placeholder="Precio ₡" class="cot-srv-precio w-1/4 bg-black/60 border border-mamba-border rounded-lg p-2 text-xs text-white">
-                <button type="button" class="text-red-500 hover:text-red-400 px-2 btn-del-fila"><i class="fas fa-trash"></i></button>
-            `;
-            cont.appendChild(div);
-            actualizarSelectsCotizadorGlobal();
-
-            const calcular = () => {
-                let total = 0;
-                document.querySelectorAll('.cot-srv-row').forEach(row => {
-                    const cant = parseFloat(row.querySelector('.cot-srv-cant').value) || 1;
-                    const precio = parseFloat(row.querySelector('.cot-srv-precio').value) || 0;
-                    total += (precio * cant);
-                });
-                document.getElementById('cot-lav-total-visual').textContent = '₡' + total.toLocaleString('es-CR');
-            };
-
-            div.querySelector('.cot-select-srv').addEventListener('change', function() {
-                const opt = this.options[this.selectedIndex];
-                const precioUnitario = parseFloat(opt.getAttribute('data-precio')) || 0;
-                div.querySelector('.cot-srv-precio').value = precioUnitario;
-                calcular();
-            });
-
-            div.querySelector('.cot-srv-cant').addEventListener('input', calcular);
-            div.querySelector('.cot-srv-precio').addEventListener('input', calcular);
-            div.querySelector('.btn-del-fila').addEventListener('click', () => {
-                div.remove();
-                calcular();
-            });
-        }
-
-        document.getElementById('btn-add-fila-cot').addEventListener('click', () => agregarFilaServicioCotizacion());
-
-        // Citas múltiples
-        function agregarFilaCita() {
-            const cont = document.getElementById('cita-servicios-container');
-            const div = document.createElement('div');
-            div.className = 'flex gap-2 items-center cita-srv-row bg-black/40 p-2 rounded-lg border border-mamba-border';
-            div.innerHTML = `
-                <select class="cita-select-srv w-3/4 bg-black/60 border border-mamba-border rounded-lg p-2 text-xs text-white">
-                    <option value="">Selecciona servicio...</option>
-                </select>
-                <div class="w-1/4 flex items-center gap-1">
-                    <span class="text-[10px] text-gray-400">Cant:</span>
-                    <input type="number" min="1" value="1" class="cita-srv-cant w-full bg-black/60 border border-mamba-border rounded-lg p-2 text-xs text-white">
-                </div>
-                <button type="button" class="text-red-500 hover:text-red-400 px-2 btn-del-cita-fila"><i class="fas fa-trash"></i></button>
-            `;
-            cont.appendChild(div);
-            actualizarSelectsCitasGlobal();
-            div.querySelector('.btn-del-cita-fila').addEventListener('click', () => div.remove());
-        }
-
-        document.getElementById('btn-add-fila-cita').addEventListener('click', () => agregarFilaCita());
-
+        // Enviar Cotización por WhatsApp
         document.getElementById('btn-enviar-cot-wa').addEventListener('click', () => {
             const cliente = document.getElementById('cot-lav-cliente').value.trim() || 'Cliente General';
             let vehs = [];
@@ -1412,55 +1496,34 @@
             });
             const vehiculosStr = vehs.length > 0 ? vehs.join(' • ') : 'Vehículo estándar';
 
-            let detallesArr = [];
-            let montoTotal = 0;
-            document.querySelectorAll('.cot-srv-row').forEach(row => {
-                const select = row.querySelector('.cot-select-srv');
-                const srvName = select.options[select.selectedIndex]?.text.split(' (')[0] || 'Servicio';
-                const cant = parseFloat(row.querySelector('.cot-srv-cant').value) || 1;
-                const precioUnitario = parseFloat(row.querySelector('.cot-srv-precio').value) || 0;
-                const subtotal = precioUnitario * cant;
-
-                if (subtotal > 0) {
-                    montoTotal += subtotal;
-                    detallesArr.push(`- (${cant}x) ${srvName}: ₡${subtotal.toLocaleString('es-CR')}`);
-                }
-            });
-
-            if (detallesArr.length === 0) {
-                alert('Por favor selecciona al menos un servicio para cotizar.');
+            const items = pickerState.cot.items;
+            if (items.length === 0) {
+                alert('Por favor agrega al menos un servicio para cotizar.');
                 return;
             }
-
+            const detallesArr = items.map(it => `- (${it.qty}x) ${it.nombre}: ₡${(it.precio * it.qty).toLocaleString('es-CR')}`);
+            const montoTotal = items.reduce((sum, it) => sum + (it.precio * it.qty), 0);
             const notas = document.getElementById('cot-lav-notas').value.trim();
+
             let txt = `Hola Las Mambas, solicito la siguiente cotización:\n\n*Cliente:* ${cliente}\n*Vehículos:* ${vehiculosStr}\n\n*Detalle de Servicios:*\n${detallesArr.join('\n')}`;
             if (notas) txt += `\n\n*Notas:* ${notas}`;
             txt += `\n\n*Total Estimado:* ₡${montoTotal.toLocaleString('es-CR')}`;
-
             window.open(`https://wa.me/50688818720?text=${encodeURIComponent(txt)}`, '_blank');
         });
 
+        // Enviar Cita por WhatsApp
         document.getElementById('form-cita').addEventListener('submit', (e) => {
             e.preventDefault();
             const nom = document.getElementById('cita-nombre').value.trim() || 'Cliente';
             const fec = document.getElementById('cita-fecha').value;
             const hor = document.getElementById('cita-hora').value;
+            const items = pickerState.cita.items;
 
-            let serviciosCitaArr = [];
-            document.querySelectorAll('.cita-srv-row').forEach(row => {
-                const select = row.querySelector('.cita-select-srv');
-                const srvName = select.value;
-                const cant = parseFloat(row.querySelector('.cita-srv-cant').value) || 1;
-                if (srvName) {
-                    serviciosCitaArr.push(`- (${cant}x) ${srvName}`);
-                }
-            });
-
-            if (serviciosCitaArr.length === 0) {
-                alert('Por favor selecciona al menos un servicio para agendar la cita.');
+            if (items.length === 0) {
+                alert('Por favor agrega al menos un servicio para agendar la cita.');
                 return;
             }
-
+            const serviciosCitaArr = items.map(it => `- (${it.qty}x) ${it.nombre}`);
             const txt = `Hola Las Mambas, deseo agendar una cita:\n\n*Cliente:* ${nom}\n*Fecha:* ${fec}\n*Hora:* ${hor}\n\n*Servicios Solicitados:*\n${serviciosCitaArr.join('\n')}`;
             window.open(`https://wa.me/50688818720?text=${encodeURIComponent(txt)}`, '_blank');
         });
@@ -1486,34 +1549,23 @@
 
             estado.classList.remove('hidden');
             resBox.classList.add('hidden');
-
             try {
                 const resOrig = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(origenTxt)}`);
                 const dataOrig = await resOrig.json();
                 const resDest = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(destinoTxt + ', Costa Rica')}`);
                 const dataDest = await resDest.json();
-
                 if (!dataOrig.length || !dataDest.length) throw new Error('No ubicado');
-
-                const lon1 = dataOrig[0].lon, lat1 = dataOrig[0].lat;
-                const lon2 = dataDest[0].lon, lat2 = dataDest[0].lat;
-
-                const resRuta = await fetch(`https://router.project-osrm.org/route/v1/driving/${lon1},${lat1};${lon2},${lat2}?overview=false`);
+                const resRuta = await fetch(`https://router.project-osrm.org/route/v1/driving/${dataOrig[0].lon},${dataOrig[0].lat};${dataDest[0].lon},${dataDest[0].lat}?overview=false`);
                 const dataRuta = await resRuta.json();
-
                 if (dataRuta.routes && dataRuta.routes.length > 0) {
-                    const metros = dataRuta.routes[0].distance;
-                    const km = parseFloat((metros / 1000).toFixed(1));
+                    const km = parseFloat((dataRuta.routes[0].distance / 1000).toFixed(1));
                     const total = Math.round(km * 450);
-
                     resultadoUltimoEnvio = { origen: origenTxt, destino: destinoTxt, km, total };
                     document.getElementById('res-distancia').textContent = `${km} km`;
                     document.getElementById('res-total').textContent = `₡${total.toLocaleString('es-CR')}`;
                     estado.classList.add('hidden');
                     resBox.classList.remove('hidden');
-                } else {
-                    throw new Error('Sin ruta');
-                }
+                } else throw new Error('Sin ruta');
             } catch (err) {
                 estado.classList.add('hidden');
                 alert('No se pudo calcular automáticamente. Escribe la distancia manualmente.');
@@ -1538,7 +1590,6 @@
             const ruta = document.getElementById('cot-msg-ruta').value.trim() || 'Ruta de envío';
             const detalle = document.getElementById('cot-msg-detalle').value.trim() || 'Sin detalle';
             const monto = parseFloat(document.getElementById('cot-msg-monto').value) || 0;
-
             const txt = `Hola Las Mambas, solicito el siguiente envío:\n- *Cliente:* ${cliente}\n- *Ruta:* ${ruta}\n- *Detalle:* ${detalle}\n- *Monto:* ₡${monto.toLocaleString('es-CR')}`;
             window.open(`https://wa.me/50688818720?text=${encodeURIComponent(txt)}`, '_blank');
         });
@@ -1556,9 +1607,7 @@
             div.querySelector('.btn-del-veh-mod').addEventListener('click', () => div.remove());
             cont.appendChild(div);
         }
-
         document.getElementById('btn-add-vehiculo-modal').addEventListener('click', () => agregarCampoVehiculoModal());
-
         document.getElementById('btn-agregar-cliente').addEventListener('click', () => {
             if (!esAdminActivo) return;
             document.getElementById('cli-id').value = '';
@@ -1569,35 +1618,23 @@
             document.getElementById('modal-cliente-titulo').textContent = 'Registrar Cliente';
             document.getElementById('modal-cliente').classList.remove('hidden');
         });
-
         document.getElementById('btn-cancelar-cli').addEventListener('click', () => {
             document.getElementById('modal-cliente').classList.add('hidden');
         });
-
         document.getElementById('form-cliente').addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!esAdminActivo) return;
             const id = document.getElementById('cli-id').value;
             const nombre = document.getElementById('cli-nombre').value;
             const telefono = document.getElementById('cli-telefono').value;
-
             const vehiculos = [];
             document.querySelectorAll('.vehiculo-row').forEach(row => {
                 const modelo = row.querySelector('.veh-modelo').value.trim();
                 const placa = row.querySelector('.veh-placa').value.trim();
-                if (modelo || placa) {
-                    vehiculos.push({ modelo: modelo || 'Vehículo', placa: placa || 'Sin placa' });
-                }
+                if (modelo || placa) vehiculos.push({ modelo: modelo || 'Vehículo', placa: placa || 'Sin placa' });
             });
-
             const clienteObj = id ? { id: String(id), nombre, telefono, vehiculos } : { id: String(Date.now()), nombre, telefono, vehiculos };
-
-            try {
-                await setDoc(doc(db, "clientes", clienteObj.id), clienteObj);
-            } catch (err) {
-                console.error("Error al guardar cliente:", err);
-            }
-
+            try { await setDoc(doc(db, "clientes", clienteObj.id), clienteObj); } catch (err) { console.error(err); }
             document.getElementById('modal-cliente').classList.add('hidden');
             renderClientes();
         });
@@ -1613,7 +1650,6 @@
                     renderCategoriasYServicios();
                 }
             });
-
             onSnapshot(collection(db, "servicios"), (snapshot) => {
                 if (!snapshot.empty) {
                     servicios = [];
@@ -1623,7 +1659,6 @@
                     renderCategoriasYServicios();
                 }
             });
-
             onSnapshot(collection(db, "clientes"), (snapshot) => {
                 clientes = [];
                 if (!snapshot.empty) {
@@ -1635,10 +1670,8 @@
             });
         });
 
-        // Arranque local inicial
+        // Arranque inicial
         agregarVehiculoCotizacion();
-        agregarFilaServicioCotizacion();
-        agregarFilaCita();
         renderCategoriasYServicios();
     </script>
 </body>
