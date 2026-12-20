@@ -4,7 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LAS MAMBAS - Auto Lavado, Detailing & Mensajería</title>
-    
+    <link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#E60012">
+<link rel="apple-touch-icon" href="icon-192.png">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome 6 Icons -->
@@ -1673,6 +1676,14 @@
         // Arranque inicial
         agregarVehiculoCotizacion();
         renderCategoriasYServicios();
-    </script>
+    <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/Las-mambas2.0/service-worker.js')
+        .catch((err) => console.log('Error SW:', err));
+    });
+  }
+</script>
+
 </body>
 </html>
