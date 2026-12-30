@@ -1,4 +1,4 @@
-const CACHE_NAME = 'las-mambas-v1';
+const CACHE_NAME = 'las-mambas-v2';
 const ASSETS = [
   '/Las-mambas2.0/',
   '/Las-mambas2.0/index.html',
